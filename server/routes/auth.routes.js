@@ -5,4 +5,4 @@ const authRouter = express.Router()
 authRouter.post("/google",googleAuth)
 authRouter.post("/logout",logout)
 
-export default authRouter
+module.exports = authRouter

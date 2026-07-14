@@ -1,8 +1,10 @@
 import React, { useState } from "react";
-import {motion} from "motion/react";
+import {axisEqualsRounded, motion} from "motion/react";
 import { FcGoogle } from "react-icons/fc";
 import { signInWithPopup } from "firebase/auth";
 import { auth, provider } from "../utils/firebase";
+import axios from "axios"
+import { serverUrl } from "../App";
 const Auth = () => {
     const [error,setError] = useState(null)
     const handleGoogleAuth = async()=>{
@@ -11,7 +13,8 @@ const Auth = () => {
             console.log(response)
             const name = response.user.displayName
             const email = response.user.email
-            
+            const result = await axios.post(serverUrl+"/api/auth/google",{name,email},{withCredentials:true})
+            console.log(result)
         } catch (error) {
             setError(error?.response?.data?.message||"Internal Server Error")
         }

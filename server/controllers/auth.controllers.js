@@ -1,10 +1,10 @@
-import User from "../models/user.models"
-import genToken from "../utils/token"
+const User = require("../models/user.models.js")
+const  genToken = require("../utils/token.js")
 
 const googleAuth = async(req,res)=>{
     try {
         const {name,email} = req.body
-        let user = User.findOne({email})
+        let user =await  User.findOne({email})
 
         if(!user){
             user = await User.create({name,email})
@@ -16,7 +16,7 @@ const googleAuth = async(req,res)=>{
             sameSite:"strict",
             maxAge:7*24*60*60*1000
         })
-        res.status(200).json({user,message:"Login Succesfully"})
+        res.status(200).json({user:user,message:"Login Succesfully"})
     } catch (error) {
         console.error(error)
         res.status(500).json({message:"GoogleAuth Error "+error})
@@ -33,4 +33,4 @@ const logout = async(req,res)=>{
 }
 
 
-export {googleAuth,logout}
+module.exports = {googleAuth,logout}

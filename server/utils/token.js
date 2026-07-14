@@ -10,4 +10,4 @@ const genToken = async(userId)=>{
     }
 }
 
-export default genToken
+module.exports = genToken

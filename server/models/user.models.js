@@ -1,5 +1,5 @@
-const mongoose ,{Schema} = require("mongoose")
-
+const {Schema} = require("mongoose")
+const mongoose = require("mongoose")
 
 const userSchema = new Schema({
     name:{
@@ -21,7 +21,7 @@ const userSchema = new Schema({
         default:true
     },
     notes:{
-        type:[mongoose.Schema.Types.ObjectId],
+        type:[Schema.Types.ObjectId],
         ref:"Notes",
         default:[]
     }
@@ -29,4 +29,4 @@ const userSchema = new Schema({
 
 const User = new mongoose.model("User",userSchema)
 
-export default User
+module.exports =  User
